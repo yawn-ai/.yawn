@@ -1,0 +1,22 @@
+# Synthetic example. No real target, event, assignment or access grant.
+record_shape: spec-version
+spec_version: yawn.runtime-profile.v0.1
+kind: yawn
+id: yawn:example:target-pulse
+revision: 1
+primary_parent_id: null
+runtime: {}
+provenance:
+  source_refs: [source:synthetic:target-pulse]
+extensions:
+  company.yawn/target-pulse-v1:
+    version: 1
+    targetRef: "target:example:17"
+    purpose: "Check whether the experiment names a measurable outcome."
+    trigger: experiment.prepared
+    jobRef: "job:example:39"
+    workerRef: "worker:example:03"
+    conditionRef: "condition:example:12"
+    state: proposed
+    weight: 0.25
+    selfAuthorizationAllowed: false

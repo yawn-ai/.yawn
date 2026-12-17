@@ -35,3 +35,4 @@ in doubt, open an issue before assigning an RFC number.
 - [RFC 0002: Inquiry Aperture — One Question Face](0002-inquiry-aperture-one-question-face.md) — proposed / owner review required
 - [RFC 0003: Objective holons and Yawn.bot lifecycle](0003-objective-holon-and-yawn-bot-lifecycle.md) — proposed
 - [RFC 0006: Runtime Profile 0.1](0006-runtime-profile-v0.1.md) — proposed; additive reference implementation
+- [RFC 0007 · From a Target selection to a Pulse review](0007-target-pulse-v1.md) — proposed

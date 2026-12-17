@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yawn.ai/schemas/target-pulse.v1.schema.json",
+  "title": "Target and Pulse relationship, draft v1",
+  "description": "The advisory value of extensions[\"company.yawn/target-pulse-v1\"] or its exact JSON-compatible YAML sidecar. A host must verify every relationship and permission independently.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "targetRef", "purpose", "trigger", "jobRef", "workerRef",
+    "conditionRef", "state", "weight", "selfAuthorizationAllowed"
+  ],
+  "properties": {
+    "version": { "const": 1 },
+    "targetRef": { "$ref": "#/$defs/text" },
+    "purpose": { "$ref": "#/$defs/text" },
+    "trigger": { "enum": ["experiment.prepared", "signal.changed", "target.selected"] },
+    "jobRef": { "$ref": "#/$defs/optionalRef" },
+    "workerRef": { "$ref": "#/$defs/optionalRef" },
+    "conditionRef": { "$ref": "#/$defs/optionalRef" },
+    "state": { "enum": ["proposed", "confirmed", "unresolved"] },
+    "weight": {
+      "description": "A scoped observation in host-defined units. Null means unknown. Zero is a measured value.",
+      "type": ["number", "null"]
+    },
+    "selfAuthorizationAllowed": { "const": false }
+  },
+  "if": { "properties": { "state": { "const": "confirmed" } } },
+  "then": {
+    "properties": {
+      "jobRef": { "$ref": "#/$defs/text" },
+      "workerRef": { "$ref": "#/$defs/text" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 1000, "pattern": "\\S" },
+    "optionalRef": { "anyOf": [{ "$ref": "#/$defs/text" }, { "type": "null" }] }
+  }
+}
