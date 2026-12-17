@@ -34,6 +34,7 @@ const markdownFiles = [
   "rfcs/0001-agency-holarchy-working-draft.md",
   "rfcs/0003-objective-holon-and-yawn-bot-lifecycle.md",
   "rfcs/0006-runtime-profile-v0.1.md",
+  "rfcs/0007-target-pulse-v1.md",
   "adr/README.md",
 ];
 

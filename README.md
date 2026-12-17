@@ -30,7 +30,8 @@ leaving an unrelated comparison available.
 [Build one bounded path](docs/runtime-host-integration.md) ·
 [Migrate a Skill](docs/skill-migration.md) ·
 [Read the host contract](spec/runtime-host-contract.md) ·
-[Copy a profile](templates/runtime-profile.yawn)
+[Copy a profile](templates/runtime-profile.yawn) ·
+[Link a Target to a Pulse review](rfcs/0007-target-pulse-v1.md)
 
 `.yawn` gives human and AI agents a portable way to show what they noticed,
 what they inferred, what remains missing, what they were authorized to do, what

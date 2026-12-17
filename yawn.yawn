@@ -146,6 +146,7 @@ schema_links:
   relation_address_v0_1: schemas/relation-address.v0.1.schema.json
   relationship_v0_1: schemas/relationship.v0.1.schema.json
   runtime_profile_v0_1: schemas/runtime-profile.v0.1.schema.json
+  target_pulse_v1: schemas/target-pulse.v1.schema.json
 
 spec_links:
   root: spec/README.md
@@ -338,6 +339,7 @@ example_links:
   merge_split_routing: examples/merge-split-routing.yawn
   dave_good_dad_objective_holon: examples/dave-good-dad-objective-holon.yawn
   participation_choice: examples/participation-choice.yawn
+  target_pulse_v1: examples/target-pulse.v1.yawn
 
 fixture_links:
   node: fixtures/node.yawn

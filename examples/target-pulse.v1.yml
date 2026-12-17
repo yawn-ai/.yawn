@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "targetRef": "target:example:17",
+  "purpose": "Check whether the experiment names a measurable outcome.",
+  "trigger": "experiment.prepared",
+  "jobRef": "job:example:39",
+  "workerRef": "worker:example:03",
+  "conditionRef": "condition:example:12",
+  "state": "proposed",
+  "weight": 0.25,
+  "selfAuthorizationAllowed": false
+}
