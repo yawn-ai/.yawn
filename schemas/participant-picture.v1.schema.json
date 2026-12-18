@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yawn.ai/schemas/participant-picture.v1.schema.json",
+  "title": "Yawn private picture evidence, version 1",
+  "description": "A reference to one picture slot in a private conversation. Its status is a local observation, not a permission or a correctness guarantee.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "audience",
+    "authority",
+    "message",
+    "picture",
+    "state",
+    "evidence",
+    "includeMedia",
+    "canDelegate",
+    "canShare"
+  ],
+  "properties": {
+    "format": {
+      "const": "yawn.participant-picture/v1"
+    },
+    "audience": {
+      "const": "only_me"
+    },
+    "authority": {
+      "const": "none"
+    },
+    "message": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "picture": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "state": {
+      "enum": [
+        "saved",
+        "matched",
+        "possible",
+        "missing"
+      ]
+    },
+    "evidence": {
+      "enum": [
+        "export_id",
+        "independent_metadata",
+        "review_needed",
+        "unavailable"
+      ]
+    },
+    "includeMedia": {
+      "const": false
+    },
+    "canDelegate": {
+      "const": false
+    },
+    "canShare": {
+      "const": false
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "state": {
+          "const": "saved"
+        },
+        "evidence": {
+          "const": "export_id"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "matched"
+        },
+        "evidence": {
+          "const": "independent_metadata"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "possible"
+        },
+        "evidence": {
+          "const": "review_needed"
+        }
+      }
+    },
+    {
+      "properties": {
+        "state": {
+          "const": "missing"
+        },
+        "evidence": {
+          "const": "unavailable"
+        }
+      }
+    }
+  ]
+}

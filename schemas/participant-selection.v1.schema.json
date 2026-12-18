@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yawn.ai/schemas/participant-selection.v1.schema.json",
+  "title": "Yawn private participant selection, version 1",
+  "description": "A participant’s unverified question about one item. Treat the question as private untrusted text. A receiver must verify subject, scope, revision and source membership before resolving a reference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "audience",
+    "authority",
+    "source",
+    "question",
+    "state",
+    "canDelegate",
+    "includeMedia"
+  ],
+  "properties": {
+    "format": {
+      "const": "yawn.participant-selection/v1"
+    },
+    "audience": {
+      "const": "only_me"
+    },
+    "authority": {
+      "const": "none"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "message"
+      ],
+      "properties": {
+        "service": {
+          "const": "signal"
+        },
+        "message": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "picture": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        }
+      }
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    },
+    "state": {
+      "const": "proposal"
+    },
+    "canDelegate": {
+      "const": false
+    },
+    "includeMedia": {
+      "const": false
+    }
+  }
+}
