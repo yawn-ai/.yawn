@@ -1,0 +1,28 @@
+{
+  "selection": {
+    "format": "yawn.participant-selection/v1",
+    "audience": "only_me",
+    "authority": "none",
+    "source": {
+      "service": "signal",
+      "message": "11111111111111111111111111111111",
+      "picture": "22222222222222222222222222222222"
+    },
+    "question": "Should the lantern be easier to see near the bridge?",
+    "state": "proposal",
+    "canDelegate": false,
+    "includeMedia": false
+  },
+  "slot": {
+    "format": "yawn.participant-picture/v1",
+    "audience": "only_me",
+    "authority": "none",
+    "message": "11111111111111111111111111111111",
+    "picture": "22222222222222222222222222222222",
+    "state": "missing",
+    "evidence": "unavailable",
+    "includeMedia": false,
+    "canDelegate": false,
+    "canShare": false
+  }
+}
